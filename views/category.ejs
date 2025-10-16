@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= categoryName %>
+    </title>
+</head>
+
+<body>
+    <%- include('./partials/nav') %>
+        <h1>
+            <%= categoryName %> Menu
+        </h1>
+        <% if (menuItem.length> 0) {%>
+            <ul>
+                <% menuItem.forEach(function(item) {%>
+                    <li>
+                        <%= item.name %> - $<%= item.price %><br>
+                                <%= item.details %><br>
+                                    Rating: <%= item.rating %> stars
+                    </li>
+                    <% }); %>
+            </ul>
+            <% } else {%>
+                <p>No items available in this category. </p>
+                <% } %>
+</body>
+
+</html>
